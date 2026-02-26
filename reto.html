@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Calculadora Reto</title>
+</head>
+<body>
+
+    <h2>Calculadora Básica</h2>
+    <h5>De Lesly Vaca </h5>
+
+    <div id="salida"></div>
+
+    <script>
+
+        // números definidos por el alumno
+        let numero1 = 15;
+        let numero2 = 4;
+
+        // función tradicional para verificar si el número es positivo, negativo o cero
+        function verificarNumero(num) {
+            if (num > 0) {
+                return "El número " + num + " es positivo";
+            } else if (num < 0) {
+                return "El número " + num + " es negativo";
+            } else {
+                return "El número es cero";
+            }
+        }
+
+        // función anónima que calcula suma y resta
+        const sumaResta = function(a, b) {
+            let suma = a + b;
+            let resta = a - b;
+            return "Suma: " + suma + "<br>Resta: " + resta;
+        };
+
+        // arrow function que calcula la multiplicación
+        const multiplicar = (a, b) => a * b;
+
+        // función principal que muestra todos los resultados
+        function iniciar() {
+
+            let resultado = "";
+
+            resultado += verificarNumero(numero1) + "<br>";
+            resultado += verificarNumero(numero2) + "<br><br>";
+
+            resultado += sumaResta(numero1, numero2) + "<br><br>";
+
+            resultado += "Multiplicación: " + multiplicar(numero1, numero2);
+
+            document.getElementById("salida").innerHTML = resultado;
+        }
+
+        iniciar();
+
+    </script>
+
+</body>
+</html>

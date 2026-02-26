@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Práctica Funciones 26 02 2026</title>
+</head>
+<body>
+
+    <h1>Ejercicios de Funciones</h1>
+
+    <div id="resultado1"></div>
+    <br>
+    <div id="resultado2"></div>
+    <br>
+    <div id="resultado3"></div>
+    <br>
+    <div id="resultado4"></div>
+    <br>
+    <div id="resultado5"></div>
+
+    <script>
+
+        // función tradicional que dice si es par o impar
+
+        function esPar(numero) {
+            if (numero % 2 === 0) {
+                document.getElementById("resultado1").innerHTML =
+                    "El número " + numero + " es PAR";
+            } else {
+                document.getElementById("resultado1").innerHTML =
+                    "El número " + numero + " es IMPAR";
+            }
+        }
+
+        esPar(21);
+
+
+
+        // función anonima calcula el factorial
+
+        const factorial = function(numero) {
+
+            let resultado = 1;
+
+            for (let i = 1; i <= numero; i++) {
+                resultado = resultado * i;
+            }
+
+            document.getElementById("resultado2").innerHTML =
+                "El factorial de " + numero + " es: " + resultado;
+        };
+
+        factorial(10);
+
+
+
+        // función de la arrow calculando al cuadrado
+
+        const cuadrado = (numero) => {
+            let resultado = numero * numero;
+
+            document.getElementById("resultado3").innerHTML =
+                "El cuadrado de " + numero + " es: " + resultado;
+        };
+
+        cuadrado(16);
+
+
+
+        // ejercicio de las comparaciones
+
+        // la tradicional
+        function cuadradoTradicional(num) {
+            return num * num;
+        }
+
+        // esta es la anónima
+        const cuadradoAnonimo = function(num) {
+            return num * num;
+        };
+
+        // la arrow
+        const cuadradoArrow = (num) => num * num;
+
+        let numero = 3;
+
+        document.getElementById("resultado4").innerHTML =
+            "Cuadrado tradicional: " + cuadradoTradicional(numero) + "<br>" +
+            "Cuadrado anónimo: " + cuadradoAnonimo(numero) + "<br>" +
+            "Cuadrado arrow: " + cuadradoArrow(numero);
+
+
+
+        // las funciones combinadas
+
+        function funcionPrincipal(num) {
+
+            const funcionAnonima = function(numero) {
+
+                const funcionArrow = (n) => n * 2;
+
+                let resultadoFinal = funcionArrow(numero);
+
+                return resultadoFinal;
+            };
+
+            let resultado = funcionAnonima(num);
+
+            document.getElementById("resultado5").innerHTML =
+                "Resultado de la combinación de funciones: " + resultado;
+        }
+
+        funcionPrincipal(15);
+
+    </script>
+
+</body>
+</html>
